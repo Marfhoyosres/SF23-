@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>S.F23 – Sistema del Futuro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        background: #000;
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+    /* Fondo con estrellas */
+    body::before {
+        content: "";
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px),
+                    radial-gradient(circle at bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+        background-size: 3px 3px, 4px 4px;
+        animation: moveStars 40s linear infinite;
+        z-index: -2;
+    }
+
+    @keyframes moveStars {
+        from { transform: translateY(0); }
+        to { transform: translateY(-1000px); }
+    }
+
+    /* Contenedor principal */
+    .container {
+        width: 90%;
+        max-width: 650px;
+        margin: 80px auto;
+        text-align: center;
+        animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0 }
+        to { opacity: 1 }
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+
+    .start-btn, .option-btn {
+        background: #0a0a0a;
+        border: 1px solid #ffffff50;
+        padding: 14px 22px;
+        color: #fff;
+        font-size: 1rem;
+        margin-top: 20px;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: 0.3s;
+        width: 90%;
+        max-width: 300px;
+    }
+
+    .start-btn:hover, .option-btn:hover {
+        background: #ffffff15;
+    }
+
+    /* Texto cinematográfico */
+    .text {
+        font-size: 1.19rem;
+        line-height: 1.7rem;
+        margin-top: 30px;
+        opacity: 0;
+        animation: textFade 1.4s ease forwards;
+    }
+
+    @keyframes textFade {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden { display: none; }
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+    <h1>S.F23 – Sistema del Futuro</h1>
+
+    <!-- PANTALLA INICIAL -->
+    <div id="screen-start">
+        <p class="text">
+            > Inicializando S.F23… <br><br>
+            > Usuario detectado:<br>
+            > SANTIAGO GOMEZ ROMERO – Versión 23<br><br>
+            > Presiona para entrar…
+        </p>
+        <button class="start-btn" onclick="startGame()">Iniciar Sistema</button>
+    </div>
+
+
+    <!-- UNIVERSO DINÁMICO -->
+    <div id="screen-universe" class="hidden">
+        <p id="universe-text" class="text"></p>
+
+        <div id="options"></div>
+    </div>
+
+</div>
+
+
+
+<script>
+/* --- GUIONES DE UNIVERSOS (puedes pegar aquí tus textos reales) --- */
+
+const universes = [
+    {
+        text: "UNIVERSO 01 – El Inicio del Viaje<br><br>Santiago… has despertado en el Sistema del Futuro 23.<br><br>Tu travesía comienza ahora.",
+        options: [
+            { label: "Entrar", next: 1 }
+        ]
+    },
+
+    {
+        text: "UNIVERSO 02 – El Llamado<br><br>Has sido seleccionado para explorar tus líneas del tiempo…",
+        options: [
+            { label: "Continuar", next: 2 }
+        ]
+    },
+
+    {
+        text: "UNIVERSO 03 – Selección de Camino<br><br>¿Cómo deseas avanzar?",
+        options: [
+            { label: "Explorar universo 13 (Sabiduría)", next: 3 },
+            { label: "Explorar universo 18 (Amor consciente)", next: 4 }
+        ]
+    },
+
+    {
+        text: "UNIVERSO 13 – Sabiduría Superior<br><br>Soy tú a los 40… la versión más calmada, más sabia…",
+        options: [
+            { label: "Seguir", next: 2 }
+        ]
+    },
+
+    {
+        text: "UNIVERSO 18 – Amor Consciente<br><br>Soci… este universo no es romance. Es conciencia.",
+        options: [
+            { label: "Seguir", next: 2 }
+        ]
+    }
+];
+
+
+/* --- CONTROL DEL JUEGO --- */
+let currentUniverse = 0;
+
+function startGame() {
+    document.getElementById("screen-start").classList.add("hidden");
+    document.getElementById("screen-universe").classList.remove("hidden");
+    loadUniverse(0);
+}
+
+function loadUniverse(index) {
+    currentUniverse = index;
+
+    const u = universes[index];
+
+    document.getElementById("universe-text").innerHTML = u.text;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    u.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerText = opt.label;
+        btn.onclick = () => loadUniverse(opt.next);
+        optionsDiv.appendChild(btn);
+    });
+}
+</script>
+
+</body>
+</html>
